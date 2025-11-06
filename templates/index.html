@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="hero-content">
+        <h1 class="hero-title">Save Our Planet Together</h1>
+        <p class="hero-subtitle">Join the eco-friendly movement with interactive learning, expert guidance, and actionable tips to protect our environment.</p>
+    </div>
+</div>
+
+<div class="features-container">
+    <!-- Training Component -->
+    <div class="feature-card training-card">
+        <div class="feature-icon">📚</div>
+        <h2 class="feature-title">Learn & Train</h2>
+        <p class="feature-description">Access comprehensive training materials to become an environmental champion.</p>
+        <a href="/training" class="feature-button">Start Training</a>
+    </div>
+
+    <!-- Quiz Component -->
+    <div class="feature-card quiz-card">
+        <div class="feature-icon">🧠</div>
+        <h2 class="feature-title">Test Your Knowledge</h2>
+        <p class="feature-description">Take our interactive quiz to test your environmental knowledge and track your progress.</p>
+        <a href="/quiz" class="feature-button">Take Quiz</a>
+    </div>
+
+    <!-- AI Chat Component -->
+    <div class="feature-card chat-card">
+        <div class="feature-icon">💬</div>
+        <h2 class="feature-title">Ask Our AI Expert</h2>
+        <p class="feature-description">Get personalized advice on environmental topics from our AI-powered sustainability expert.</p>
+
+        <div class="chat-container">
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message">
+                    <div class="message-content">
+                        Hello! I'm your environmental assistant. Ask me anything about saving the planet, recycling, reducing waste, or protecting our environment! 🌍
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input-container">
+                <input type="text" id="chatInput" placeholder="Ask about recycling, energy saving, or any eco topic..." class="chat-input">
+                <button id="sendButton" class="send-button">Send</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

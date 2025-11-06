@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Test</title>
+    <style>
+        .quiz-results {
+            display: none;
+            padding: 20px;
+            border: 2px solid #007aff;
+            background: #f0f8ff;
+            margin: 20px;
+        }
+        .show {
+            display: block !important;
+        }
+    </style>
+</head>
+<body>
+    <h1>Quiz Score Display Test</h1>
+
+    <button onclick="showResults()">Show Quiz Results</button>
+
+    <div class="quiz-results" id="quizResults">
+        <h2>🎉 Quiz Complete! 🎉</h2>
+        <div class="score-display">
+            <div class="score-circle" id="scoreCircle">
+                <span class="score-percentage" id="scorePercentage">0%</span>
+            </div>
+            <div class="score-details">
+                <p id="scoreText">You scored 0 out of 5 questions correctly</p>
+                <p id="performanceMessage">Keep learning!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showResults() {
+            const quizResults = document.getElementById('quizResults');
+            const scorePercentage = document.getElementById('scorePercentage');
+            const scoreText = document.getElementById('scoreText');
+            const performanceMessage = document.getElementById('performanceMessage');
+
+            console.log('Elements found:', {
+                quizResults: !!quizResults,
+                scorePercentage: !!scorePercentage,
+                scoreText: !!scoreText,
+                performanceMessage: !!performanceMessage
+            });
+
+            if (quizResults) {
+                quizResults.style.display = 'block';
+                quizResults.style.visibility = 'visible';
+                quizResults.style.opacity = '1';
+                console.log('Results should be visible now');
+            }
+
+            if (scorePercentage) scorePercentage.textContent = '80%';
+            if (scoreText) scoreText.textContent = 'You scored 4 out of 5 questions correctly';
+            if (performanceMessage) performanceMessage.textContent = '🌟 Excellent! You have strong environmental knowledge!';
+        }
+    </script>
+</body>
+</html>

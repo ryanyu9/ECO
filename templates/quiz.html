@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Quiz - ECO-FROGS for Good{% endblock %}
+
+{% block content %}
+<div class="quiz-header">
+    <h1 class="page-title">Environmental Knowledge Quiz</h1>
+    <p class="page-subtitle">Test your understanding of environmental conservation and sustainability</p>
+</div>
+
+<div class="quiz-container">
+    <div class="quiz-progress">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-text" id="progressText">Question 1 of 5</span>
+    </div>
+
+    <div class="quiz-content">
+        <div class="question-container" id="questionContainer">
+            <!-- Questions will be loaded here dynamically -->
+        </div>
+
+        <div class="quiz-navigation">
+            <button id="prevButton" class="nav-button" disabled>Previous</button>
+            <button id="nextButton" class="nav-button">Next</button>
+            <button id="submitButton" class="nav-button submit-button" style="display: none;">Submit Quiz</button>
+        </div>
+    </div>
+
+    <div class="quiz-results" id="quizResults" style="display: none;">
+        <div class="results-header">
+            <h2>🎉 Quiz Complete! 🎉</h2>
+            <p class="results-subtitle">Here's how you performed on your environmental knowledge quiz:</p>
+            <div class="score-display">
+                <div class="score-circle" id="scoreCircle">
+                    <span class="score-percentage" id="scorePercentage">0%</span>
+                </div>
+                <div class="score-details">
+                    <p id="scoreText">You scored 0 out of 5 questions correctly</p>
+                    <p id="performanceMessage">Keep learning to improve your environmental knowledge!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="detailed-results" id="detailedResults">
+            <!-- Detailed results will be displayed here -->
+        </div>
+
+        <div class="results-actions">
+            <button id="retakeButton" class="action-button">Retake Quiz</button>
+            <a href="/training" class="action-button">Review Training</a>
+            <a href="/" class="action-button primary">Back to Home</a>
+        </div>
+    </div>
+</div>
+
+<div class="quiz-info">
+    <h3>About This Quiz</h3>
+    <p>This quiz covers essential topics in environmental conservation, including recycling, energy efficiency, carbon footprint reduction, and sustainable living practices. Each question is designed to test practical knowledge that you can apply in your daily life to help protect our planet.</p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+{% endblock %}
