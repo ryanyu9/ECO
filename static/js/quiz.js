@@ -190,49 +190,154 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Display quiz results
     function displayResults(results) {
-        console.log('Displaying quiz results:', results);
+        console.log('=== DISPLAYRESULTS FUNCTION CALLED ===');
+        console.log('Results data received:', JSON.stringify(results, null, 2));
 
         // Hide quiz container and show results
         const quizContainer = document.querySelector('.quiz-container');
+        console.log('Quiz container found:', !!quizContainer);
         if (quizContainer) {
+            console.log('Hiding quiz container...');
             quizContainer.style.display = 'none';
+            console.log('Quiz container hidden. Display style:', quizContainer.style.display);
         }
 
         // Ensure results section is visible
+        console.log('quizResults element:', quizResults);
+        console.log('quizResults exists:', !!quizResults);
+
         if (quizResults) {
+            console.log('=== SETTING QUIZ RESULTS VISIBILITY ===');
+            console.log('Initial quizResults styles:', {
+                display: getComputedStyle(quizResults).display,
+                visibility: getComputedStyle(quizResults).visibility,
+                opacity: getComputedStyle(quizResults).opacity,
+                position: getComputedStyle(quizResults).position,
+                zIndex: getComputedStyle(quizResults).zIndex
+            });
+
+            // Set inline styles
             quizResults.style.display = 'block';
             quizResults.style.visibility = 'visible';
             quizResults.style.opacity = '1';
             quizResults.style.position = 'relative';
-            quizResults.style.zIndex = '1';
-            // Force the element to be visible
+            quizResults.style.zIndex = '1000';
+
+            // Add CSS class
             quizResults.classList.add('quiz-results-visible');
-            console.log('Quiz results should now be visible');
+            console.log('CSS classes after adding:', quizResults.className);
+
+            // Force reflow to ensure styles are applied
+            console.log('Forcing reflow...');
+            void quizResults.offsetHeight;
+            console.log('Reflow completed');
+
+            // Check computed styles after changes
+            const computedStyles = getComputedStyle(quizResults);
+            console.log('Final computed styles:', {
+                display: computedStyles.display,
+                visibility: computedStyles.visibility,
+                opacity: computedStyles.opacity,
+                position: computedStyles.position,
+                zIndex: computedStyles.zIndex,
+                width: computedStyles.width,
+                height: computedStyles.height
+            });
+
+            console.log('Inline styles after setting:', {
+                display: quizResults.style.display,
+                visibility: quizResults.style.visibility,
+                opacity: quizResults.style.opacity,
+                position: quizResults.style.position,
+                zIndex: quizResults.style.zIndex
+            });
+
+            // Check if element is visible in viewport
+            const rect = quizResults.getBoundingClientRect();
+            console.log('Element bounding rect:', rect);
+            console.log('Element is visible in viewport:', rect.width > 0 && rect.height > 0);
+
+            console.log('=== QUIZ RESULTS SHOULD NOW BE VISIBLE ===');
+
+            // BRUTE FORCE: Try to make element visible with JavaScript
+            console.log('=== BRUTE FORCE VISIBILITY ===');
+            quizResults.style.cssText = `
+                display: block !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                position: relative !important;
+                z-index: 10000 !important;
+                width: 100% !important;
+                height: auto !important;
+                min-height: 500px !important;
+                background: red !important;
+                border: 5px solid green !important;
+                margin-top: 50px !important;
+                margin-bottom: 50px !important;
+            `;
+
+            // Double check after brute force
+            setTimeout(() => {
+                const finalRect = quizResults.getBoundingClientRect();
+                console.log('AFTER BRUTE FORCE - Element bounding rect:', finalRect);
+                console.log('AFTER BRUTE FORCE - Element is visible:', finalRect.width > 0 && finalRect.height > 0);
+
+                // Scroll to element
+                quizResults.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center',
+                    inline: 'center'
+                });
+
+                console.log('Scrolled to element');
+            }, 100);
         } else {
-            console.error('Quiz results element not found!');
+            console.error('CRITICAL ERROR: Quiz results element not found!');
+            console.log('All elements with id quizResults:', document.querySelectorAll('#quizResults'));
+            console.log('All elements with class quiz-results:', document.querySelectorAll('.quiz-results'));
             return;
         }
 
         // Update score display
+        console.log('=== UPDATING SCORE DISPLAY ELEMENTS ===');
         const scorePercentage = document.getElementById('scorePercentage');
         const scoreText = document.getElementById('scoreText');
         const scoreCircle = document.getElementById('scoreCircle');
         const performanceMessage = document.getElementById('performanceMessage');
 
+        console.log('Score elements found:', {
+            scorePercentage: !!scorePercentage,
+            scoreText: !!scoreText,
+            scoreCircle: !!scoreCircle,
+            performanceMessage: !!performanceMessage
+        });
+
         // Check if all required elements exist
         if (!scorePercentage || !scoreText || !scoreCircle || !performanceMessage) {
-            console.error('Missing score display elements:', {
+            console.error('CRITICAL ERROR: Missing score display elements:', {
                 scorePercentage: !!scorePercentage,
                 scoreText: !!scoreText,
                 scoreCircle: !!scoreCircle,
                 performanceMessage: !!performanceMessage
             });
+            console.log('Searching for missing elements in DOM...');
+            console.log('scorePercentage elements:', document.querySelectorAll('#scorePercentage'));
+            console.log('scoreText elements:', document.querySelectorAll('#scoreText'));
+            console.log('scoreCircle elements:', document.querySelectorAll('#scoreCircle'));
+            console.log('performanceMessage elements:', document.querySelectorAll('#performanceMessage'));
             return;
         }
 
+        console.log('All score elements found, updating values...');
+
+        console.log('Setting scorePercentage to:', `${results.percentage}%`);
         scorePercentage.textContent = `${results.percentage}%`;
-        scoreText.textContent = `You scored ${results.score} out of ${results.total} questions correctly`;
-        console.log('Score text updated:', scoreText.textContent);
+        console.log('scorePercentage updated. Current text:', scorePercentage.textContent);
+
+        const scoreTextContent = `You scored ${results.score} out of ${results.total} questions correctly`;
+        console.log('Setting scoreText to:', scoreTextContent);
+        scoreText.textContent = scoreTextContent;
+        console.log('scoreText updated. Current text:', scoreText.textContent);
 
         // Update score circle (conic gradient)
         const degrees = (results.percentage / 100) * 360;

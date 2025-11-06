@@ -107,6 +107,10 @@ def get_quiz_questions():
         })
     return jsonify(questions)
 
+@app.route('/debug')
+def debug_quiz():
+    return render_template('debug_quiz.html')
+
 @app.route('/api/quiz/submit', methods=['POST'])
 def submit_quiz():
     user_answers = request.json.get('answers', {})

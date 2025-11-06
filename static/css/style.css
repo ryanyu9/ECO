@@ -445,13 +445,41 @@ body {
 .quiz-results {
     max-width: 800px;
     margin: 40px auto;
-    padding: 0 22px;
+    padding: 20px 22px;
+    min-height: 400px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
 }
 
 .quiz-results-visible {
     display: block !important;
     visibility: visible !important;
     opacity: 1 !important;
+    position: relative !important;
+    z-index: 10000 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 500px !important;
+    background: #ff0000 !important; /* Red background to make it super obvious */
+    border: 5px solid #00ff00 !important; /* Green border to make it obvious */
+    margin-top: 50px !important;
+    margin-bottom: 50px !important;
+}
+
+/* Ensure quiz results are visible when displayed */
+.quiz-results.quiz-results-visible {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 500px !important;
+    background: #ff0000 !important; /* Red background to make it super obvious */
+    border: 5px solid #00ff00 !important; /* Green border to make it obvious */
+    margin-top: 50px !important;
+    margin-bottom: 50px !important;
 }
 
 .results-header {
